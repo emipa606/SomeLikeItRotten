@@ -70,8 +70,8 @@ internal class SomeLikeItRottenMod : Mod
     /// <summary>
     ///     The settings-window
     /// </summary>
-    /// <param name="rect"></param>
-    public override void DoSettingsWindowContents(Rect rect)
+    /// <param name="inRect"></param>
+    public override void DoSettingsWindowContents(Rect inRect)
     {
         if (rottenTempList == null)
         {
@@ -93,9 +93,9 @@ internal class SomeLikeItRottenMod : Mod
             }
         }
 
-        base.DoSettingsWindowContents(rect);
+        base.DoSettingsWindowContents(inRect);
         var listingStandard = new Listing_Standard();
-        listingStandard.Begin(rect);
+        listingStandard.Begin(inRect);
         var firstLabel = listingStandard.Label("SLIR.info.label".Translate());
         listingStandard.CheckboxLabeled("SLIR.logging.label".Translate(), ref Settings.VerboseLogging,
             "SLIR.logging.tooltip".Translate());
@@ -114,14 +114,14 @@ internal class SomeLikeItRottenMod : Mod
             Widgets.TextField(
                 new Rect(
                     firstLabel.position +
-                    new Vector2(rect.width - searchSize.x, 0),
+                    new Vector2(inRect.width - searchSize.x, 0),
                     searchSize),
                 searchText);
         TooltipHandler.TipRegion(new Rect(
-            firstLabel.position + new Vector2(rect.width - searchSize.x, 0),
+            firstLabel.position + new Vector2(inRect.width - searchSize.x, 0),
             searchSize), "SLIR.search".Translate());
 
-        listingStandard.ColumnWidth = (rect.width - 60) / 3;
+        listingStandard.ColumnWidth = (inRect.width - 60) / 3;
         var labelSpot = listingStandard.Label("SLIR.animal.label".Translate());
         Widgets.Label(
             new Rect(labelSpot.x + labelSpot.width - (CheckboxSpacer * 1.25f), labelSpot.y, CheckboxSpacer / 2,
@@ -146,7 +146,7 @@ internal class SomeLikeItRottenMod : Mod
 
         listingStandard.End();
 
-        var frameRect = rect;
+        var frameRect = inRect;
         frameRect.y += labelSpot.y + 40;
         frameRect.height -= labelSpot.y + 40;
         var contentRect = frameRect;
